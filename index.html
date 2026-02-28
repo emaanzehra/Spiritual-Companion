@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spiritual Companion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700&family=Lora:ital,wght@0,400;0,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* COLOR PALETTE */
+        :root {
+            --dark-green: #0a1f14;    
+            --text-green: #1e392a;    
+            --beige: #f4f1ea;         
+            --gold: #d4af37;          
+            --bright-gold: #f1c40f;   
+        }
+
+        body { 
+            font-family: 'Lora', serif; 
+            text-align: center; 
+            background-color: var(--dark-green); 
+            margin: 0; 
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-image: radial-gradient(rgba(212, 175, 55, 0.15) 1px, transparent 1px);
+            background-size: 30px 30px;
+            color: var(--beige);
+            overflow-x: hidden;
+        }
+
+        /* --- SMOOTH & STEADY AMBIENT GLOW --- */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.12) 0%, transparent 70%);
+            z-index: -2;
+            animation: ambientPulse 15s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+
+        @keyframes ambientPulse {
+            0% { transform: scale(1); opacity: 0.7; }
+            100% { transform: scale(1.15); opacity: 1; }
+        }
+
+        /* --- HEADER STYLES --- */
+        .top-header {
+            background: rgba(10, 31, 20, 0.9);
+            border-bottom: 2px solid var(--gold);
+            padding: 18px 40px;
+            display: flex;
+            justify-content: center; /* Centers the header logo */
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5), 0 0 25px rgba(212, 175, 55, 0.2);
+            z-index: 10;
+            position: relative; /* Allows pinning the tabs to the sides */
+        }
+
+        /* --- REAL-TIME GLOWY DATE TAB (TOP LEFT) --- */
+        .header-date {
+            position: absolute;
+            left: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            /* Tab styling matching the Sawaab counter */
+            border: 1px solid var(--gold);
+            padding: 6px 18px;
+            border-radius: 12px; 
+            background: rgba(212, 175, 55, 0.1);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        .isl-date {
+            font-family: 'Amiri', serif;
+            font-size: 17px;
+            font-weight: bold;
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.6); 
+            line-height: 1;
+        }
+
+        .eng-date {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--beige);
+            letter-spacing: 0.5px;
+            opacity: 0.9;
+            line-height: 1;
+        }
+        
+        .header-logo { 
+            font-size: 34px; 
+            font-weight: bold; 
+            color: var(--gold); 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.3); 
+        }
+
+        /* Realistic, glowy 3D metallic icon for the header */
+        .header-logo i { 
+            background: linear-gradient(180deg, #fff7c0 0%, #d4af37 45%, #8c6200 55%, #e2c058 100%);
+            -webkit-background-clip: text; 
+            background-clip: text; 
+            -webkit-text-fill-color: transparent;
+            font-size: 42px; 
+            filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.5)) drop-shadow(0px 0px 18px rgba(241, 196, 15, 0.8));
+        }
+
+        .header-sawaab { 
+            font-size: 18px; 
+            font-weight: bold; 
+            color: var(--beige); 
+            border: 1px solid var(--gold); 
+            padding: 8px 18px; 
+            border-radius: 20px; 
+            background: rgba(212, 175, 55, 0.1); 
+            position: absolute; 
+            right: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .header-sawaab i { color: var(--bright-gold); }
+
+        /* --- SMOOTH & STEADY BACKGROUND WATERMARKS --- */
+        .bg-deco {
+            position: fixed;
+            top: 50%;
+            font-size: 30vw;
+            color: rgba(212, 175, 55, 0.12); 
+            z-index: -1; 
+            pointer-events: none; 
+        }
+        
+        .bg-deco-left { left: -8%; animation: slowFloatLeft 25s ease-in-out infinite; }
+        .bg-deco-right { right: -8%; animation: slowFloatRight 30s ease-in-out infinite; }
+
+        @keyframes slowFloatLeft {
+            0% { transform: translateY(-48%) rotate(-4deg); }
+            50% { transform: translateY(-56%) rotate(2deg); }
+            100% { transform: translateY(-48%) rotate(-4deg); }
+        }
+
+        @keyframes slowFloatRight {
+            0% { transform: translateY(-54%) rotate(4deg); }
+            50% { transform: translateY(-46%) rotate(-2deg); }
+            100% { transform: translateY(-54%) rotate(4deg); }
+        }
+
+        /* --- MAIN WRAPPER --- */
+        .main-content {
+            flex: 1; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .container { 
+            background: var(--beige); 
+            padding: 40px; 
+            max-width: 750px; 
+            width: 100%;
+            border-top-left-radius: 60px; 
+            border-top-right-radius: 60px;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            border: 2px solid var(--gold);
+            border-top: 8px solid var(--gold);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6), 0 0 30px rgba(212, 175, 55, 0.2);
+            color: var(--text-green);
+        }
+
+        @keyframes floatMoon {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); text-shadow: 0 0 20px rgba(241, 196, 15, 0.8); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .moon-icon { font-size: 45px; margin-bottom: 10px; display: inline-block; color: var(--gold); animation: floatMoon 4s ease-in-out infinite; }
+        
+        h1 { font-size: 38px; margin-bottom: 5px; margin-top: 0; color: var(--text-green); }
+        .subtitle { color: #52796f; margin-bottom: 25px; font-style: italic; }
+
+        textarea {
+            width: 90%; height: 110px; padding: 18px; font-size: 16px; font-family: 'Lora', serif;
+            background-color: #ffffff; color: var(--text-green);
+            border: 2px solid #dcd7c9; border-radius: 12px; resize: none; outline: none; margin-bottom: 15px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.03); transition: all 0.3s ease;
+        }
+        textarea::placeholder { color: #8e9e93; }
+        textarea:focus { border-color: var(--gold); box-shadow: 0 0 10px rgba(212, 175, 55, 0.2); }
+
+        .btn {
+            padding: 14px 28px; cursor: pointer; border: none; border-radius: 30px; 
+            background-color: var(--text-green); color: white; font-size: 16px; font-weight: bold; 
+            transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .btn i { margin-right: 8px; color: var(--bright-gold); } 
+        .btn:hover { background-color: #122219; transform: translateY(-3px); box-shadow: 0 6px 15px rgba(0,0,0,0.2); }
+
+        .quick-links { margin-top: 25px; display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; }
+        
+        .btn-outline {
+            border: 2px solid var(--gold); color: var(--text-green); padding: 15px 30px; 
+            border-radius: 25px; cursor: pointer; font-weight: bold; transition: all 0.3s ease;
+            display: flex; align-items: center; box-shadow: 0 4px 8px rgba(0,0,0,0.06);
+        }
+
+        .btn-outline i { 
+            background: linear-gradient(180deg, #fff7c0 0%, #d4af37 45%, #8c6200 55%, #e2c058 100%);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+            font-size: 40px; 
+            filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.5)) drop-shadow(0px 0px 10px rgba(212, 175, 55, 0.3)); 
+            transition: all 0.3s ease;
+            margin-right: 15px; 
+        }
+
+        .btn-outline:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.1); }
+        .btn-outline:hover i { filter: drop-shadow(1px 3px 3px rgba(0, 0, 0, 0.6)) drop-shadow(0px 0px 14px rgba(241, 196, 15, 0.5)); }
+
+        .btn-forgive { background-color: #fae1dc; } 
+        .btn-forgive:hover { background-color: #f6ccc2; }
+
+        .btn-gratitude { background-color: #def2d4; } 
+        .btn-gratitude:hover { background-color: #c9e6ba; }
+
+        .btn-gold { background-color: var(--gold); color: var(--text-green); border: 2px solid var(--gold); }
+        .btn-gold i { background: transparent; -webkit-text-fill-color: var(--text-green); color: var(--text-green); font-size: 18px; filter: none; }
+        .btn-gold:hover { background-color: #b89742; border-color: #b89742; color: white; }
+        .btn-gold:hover i { -webkit-text-fill-color: white; color: white; }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card { 
+            display: none; background: #ffffff; padding: 35px; border-radius: 12px; 
+            margin-top: 35px; border: 1px solid #e0e0e0; position: relative;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05); animation: fadeSlideUp 0.6s ease-out forwards;
+        }
+        
+        .arabic-text { font-family: 'Amiri', serif; font-size: 40px; line-height: 1.8; margin-bottom: 20px; direction: rtl; color: var(--text-green); text-shadow: 1px 1px 2px rgba(0,0,0,0.05);}
+        .translation-text { font-size: 21px; line-height: 1.6; margin-bottom: 20px; color: #34495e; }
+        .ref-text { font-weight: bold; color: var(--text-green); font-size: 14px; text-transform: uppercase; letter-spacing: 1px; display: inline-block; padding: 5px 15px; border-radius: 20px; background: #fdfaf3; border: 1px solid var(--gold);}
+        
+        .explanation-box { background-color: #fdfaf3; border-left: 4px solid var(--gold); padding: 18px 25px; text-align: left; font-size: 16px; color: #555; margin-top: 25px; font-style: italic; border-radius: 0 8px 8px 0;}
+
+        /* Sequential Text Reveal Animation */
+        @keyframes textReveal {
+            0% { opacity: 0; transform: translateY(15px); filter: blur(3px); }
+            100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+
+        .reveal-anim {
+            animation: textReveal 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            animation-fill-mode: both; 
+        }
+
+        .delay-1 { animation-delay: 0.2s; }  
+        .delay-2 { animation-delay: 1.0s; }  
+        .delay-3 { animation-delay: 1.8s; }  
+        .delay-4 { animation-delay: 2.6s; }  
+
+        input[type="text"] { padding: 15px; font-size: 18px; border: 2px solid #ccc; border-radius: 8px; width: 60%; margin-top: 20px; text-align: center; color: var(--text-green); transition: 0.3s; }
+        input[type="text"]:focus { border-color: var(--gold); outline: none; box-shadow: 0 0 10px rgba(212, 175, 55, 0.2); }
+        #feedback { margin-top: 20px; font-weight: bold; font-size: 18px; }
+        
+        .sawaab-counter { 
+            position: absolute; top: -15px; right: 20px; 
+            background: var(--text-green); border: 2px solid var(--gold); color: white; padding: 8px 15px; 
+            border-radius: 20px; font-weight: bold; font-size: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .sawaab-counter i { color: var(--bright-gold); }
+
+        /* --- FOOTER STYLES --- */
+        .bottom-footer {
+            background: rgba(10, 31, 20, 0.9);
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 20px;
+            color: #a3b8aa;
+            font-size: 14px;
+            z-index: 10;
+        }
+        .footer-quote { font-style: italic; color: var(--gold); font-size: 16px; margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+
+    <header class="top-header">
+        <div class="header-date">
+            <div class="isl-date" id="islamic-date">Loading...</div>
+            <div class="eng-date" id="english-date">...</div>
+        </div>
+
+        <div class="header-logo"><i class="fa-solid fa-mosque"></i> Spiritual Companion</div>
+        
+        <div class="header-sawaab">Spiritual Merit: <span id="global-score">0</span> <i class="fa-solid fa-star"></i></div>
+    </header>
+
+    <i class="fa-solid fa-star-and-crescent bg-deco bg-deco-left"></i>
+    <i class="fa-solid fa-book-quran bg-deco bg-deco-right"></i>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="moon-icon">
+                <i class="fa-solid fa-moon"></i>
+            </div>
+            
+            <h1>Guided Spiritual Sanctuary</h1>
+            <p class="subtitle">Reflect on your emotions and find peace in His words.</p>
+            
+            <textarea id="journal-input" placeholder="Offer your concerns or reflections... e.g., 'Feeling overwhelmed with responsibilities...'"></textarea>
+            <br>
+            <button class="btn" onclick="submitText()"><i class="fa-solid fa-hand-holding-heart"></i> Seek Divine Rememberance</button>
+
+            <div style="border-bottom: 1px dashed #dcd7c9; margin: 30px 0; width: 80%; margin-left: auto; margin-right: auto;"></div>
+
+            <div class="quick-links">
+                <button class="btn-outline btn-forgive" onclick="fetchQuote('repentance')">
+                    <i class="fa-solid fa-hands-praying"></i> Seek for Forgiveness
+                </button>
+                <button class="btn-outline btn-gratitude" onclick="fetchQuote('grateful')">
+                    <i class="fa-solid fa-seedling"></i> Expression of Gratitude
+                </button>
+                <button class="btn-outline btn-gold" onclick="startRevision()">
+                    <i class="fa-solid fa-book-quran"></i> Revise & Reflect
+                </button>
+            </div>
+
+            <div class="card" id="read-area">
+                <div class="arabic-text" id="read-arabic"></div>
+                <p class="translation-text" id="read-translation"><i class="fa-solid fa-spinner fa-spin" style="color: #d4af37;"></i> Seeking guidance...</p>
+                <span class="ref-text" id="read-ref"></span>
+                <div class="explanation-box" id="read-explanation"></div>
+            </div>
+
+            <div class="card" id="test-area">
+                <div class="sawaab-counter" id="score-display">Merit: 0 <i class="fa-solid fa-star"></i></div>
+                
+                <h3 style="color: #1e392a;"><i class="fa-solid fa-brain" style="color: #d4af37;"></i> Guided Memory Recall</h3>
+                <p style="color: #666; font-size: 15px;">Complete the missing translation from the previously revised revelation.</p>
+                
+                <p class="translation-text" id="test-quote" style="font-weight: bold; margin-top: 25px;"></p>
+                <span class="ref-text" id="test-ref"></span>
+                <br>
+                
+                <input type="text" id="user-guess" placeholder="Complete the text...">
+                <br>
+                <button class="btn" style="margin-top: 20px;" onclick="checkAnswer()"><i class="fa-solid fa-check"></i> Submit for Reflection</button>
+                <p id="feedback"></p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bottom-footer">
+        <p class="footer-quote">"Verily, in the remembrance of Allah do hearts find rest." - Quran 13:28</p>
+        <p>Dedicated to peace, contemplation, and the pursuit of Divine pleasure.</p>
+    </footer>
+
+    <script>
+        // --- REAL-TIME DATE SCRIPT WITH "AH" FIX ---
+        function updateDates() {
+            const now = new Date();
+            
+            // Format English Date
+            const engOptions = { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' };
+            const engDateString = now.toLocaleDateString('en-US', engOptions);
+            
+            // Format Islamic Date 
+            const islOptions = { day: 'numeric', month: 'long', year: 'numeric' };
+            let islDateString = new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura', islOptions).format(now);
+            
+            // Fix: Check if AH is missing, add it.
+            if (!islDateString.includes("AH")) {
+                islDateString += " AH";
+            }
+
+            document.getElementById('english-date').innerText = engDateString;
+            document.getElementById('islamic-date').innerText = islDateString;
+        }
+
+        updateDates();
+
+        // --- EXISTING SCRIPT BELOW ---
+        let readingHistory = []; 
+        let currentTestWord = "";
+        let sawaabPoints = 0;
+        let isAnswered = false; 
+
+        function submitText() {
+            const text = document.getElementById("journal-input").value;
+            if (text.trim() === "") {
+                alert("Please provide reflections on your current state before proceeding.");
+                return;
+            }
+            fetchQuote(text);
+        }
+
+        async function fetchQuote(userInput) {
+            const readArea = document.getElementById("read-area");
+            const readArabic = document.getElementById("read-arabic");
+            const readTranslation = document.getElementById("read-translation");
+            const readRef = document.getElementById("read-ref");
+            const readExplanation = document.getElementById("read-explanation");
+
+            document.getElementById("test-area").style.display = "none"; 
+            
+            readArea.style.display = "none";
+            setTimeout(() => { readArea.style.display = "block"; }, 10);
+            
+            readArabic.classList.remove("reveal-anim", "delay-1");
+            readTranslation.classList.remove("reveal-anim", "delay-2");
+            readRef.classList.remove("reveal-anim", "delay-3");
+            readExplanation.classList.remove("reveal-anim", "delay-4");
+
+            readTranslation.innerHTML = '<i class="fa-solid fa-spinner fa-spin" style="color:#d4af37;"></i> Seeking guidance...';
+            readArabic.innerText = "";
+            readRef.innerText = "";
+            readExplanation.innerText = "";
+            readExplanation.style.display = "none"; 
+
+            try {
+                const response = await fetch('http://127.0.0.1:5000/analyze_text', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text: userInput })
+                });
+                
+                const data = await response.json();
+
+                if (data.status === "success") {
+                    readArabic.innerText = data.arabic;
+                    readTranslation.innerText = `"${data.translation}"`;
+                    readRef.innerText = data.ref;
+                    readExplanation.style.display = "block";
+                    readExplanation.innerHTML = `<strong><i class="fa-solid fa-lightbulb" style="color:#d4af37;"></i> Reflection:</strong> ${data.explanation}`;
+                    
+                    readArabic.classList.add("reveal-anim", "delay-1");
+                    readTranslation.classList.add("reveal-anim", "delay-2");
+                    readRef.classList.add("reveal-anim", "delay-3");
+                    readExplanation.classList.add("reveal-anim", "delay-4");
+
+                    readingHistory.push({
+                        translation: data.translation,
+                        ref: data.ref,
+                        word: data.word_to_hide
+                    });
+
+                    document.getElementById("journal-input").value = "";
+
+                    // SMOOTH SCROLL: Glides the screen down to perfectly frame the verse card
+                    setTimeout(() => {
+                        readArea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 50);
+                }
+            } catch (error) {
+                readTranslation.innerText = "Error connecting to server. Is Python running?";
+            }
+        }
+
+        function startRevision() {
+            if (readingHistory.length === 0) {
+                alert("To utilize the memory recall feature, please first engage with a verse by seeking guidance or using the quick links.");
+                return;
+            }
+
+            const testArea = document.getElementById("test-area");
+            document.getElementById("read-area").style.display = "none"; 
+            
+            testArea.style.display = "none";
+            
+            setTimeout(() => { 
+                testArea.style.display = "block"; 
+                
+                // SMOOTH SCROLL: Glides the screen down to frame the test card
+                setTimeout(() => {
+                    testArea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 50);
+            }, 10);
+
+            document.getElementById("feedback").innerText = "";
+            document.getElementById("user-guess").value = "";
+            
+            isAnswered = false; 
+
+            const randomIdx = Math.floor(Math.random() * readingHistory.length);
+            const questionData = readingHistory[randomIdx];
+
+            currentTestWord = questionData.word.toLowerCase();
+            const blank = "________";
+            const regex = new RegExp(`\\b${currentTestWord}\\b`, "gi");
+            const hiddenText = questionData.translation.replace(regex, blank);
+
+            document.getElementById("test-quote").innerText = `"${hiddenText}"`;
+            document.getElementById("test-ref").innerText = questionData.ref;
+        }
+
+        function checkAnswer() {
+            if (isAnswered === true) { return; }
+
+            const guess = document.getElementById("user-guess").value.trim().toLowerCase();
+            const feedbackEl = document.getElementById("feedback");
+
+            if (guess === currentTestWord) {
+                isAnswered = true; 
+                feedbackEl.style.color = "#27ae60"; 
+                feedbackEl.innerHTML = "<i class='fa-solid fa-circle-check'></i> Masha'Allah! Correct. (+10 Merit)";
+                
+                sawaabPoints += 10;
+                
+                document.getElementById("score-display").innerHTML = `Merit: ${sawaabPoints} <i class="fa-solid fa-star"></i>`;
+                document.getElementById("global-score").innerText = sawaabPoints;
+                
+            } else {
+                feedbackEl.style.color = "#e74c3c"; 
+                feedbackEl.innerHTML = "<i class='fa-solid fa-circle-xmark'></i> Not quite! Think carefully about the verse.";
+            }
+        }
+    </script>
+</body>
+</html>
